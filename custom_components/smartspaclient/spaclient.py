@@ -1356,6 +1356,9 @@ class spaclient:
     def set_heat_mode(self, value):
         if self.heat_mode == value:
             return
+        # "Ready in Rest" is still Rest mode; toggling would switch to Ready.
+        if value == "Rest" and self.heat_mode == "Ready in Rest":
+            return
         self.send_toggle_message(0x51)
         self.heat_mode = value
 

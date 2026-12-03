@@ -39,7 +39,6 @@ class SpaClientConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Spa Client."""
 
     VERSION = 1
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_PUSH
 
     async def async_step_import(self, import_config):
         """Import a config entry from configuration.yaml."""

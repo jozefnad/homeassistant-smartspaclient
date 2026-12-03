@@ -55,10 +55,11 @@ Several elements have already been validated (with my spa), but several remain t
 
 Entity | Type | Tested | Programmed entity attributes
 ------ | ---- | ------ | ----------------------------
-Spa Thermostat | Climate | ✓ | Heat Mode, Heating State, Standby Mode, Temp Range, Temperature Scale
+Spa Thermostat | Climate | ✓ | HVAC mode Heat/Off (standby), Preset Ready/Rest, Heating State, Temp Range, Temperature Scale
 Temperature Scale | Select | ✓ | Fahrenheit, Celsius
 Clock Mode | Select | ✓ | 12 Hour, 24 Hour
 Cleanup Cycle | Select | ✓ | Off, 30min, 60min, 90min, 120min, 150min, 180min, 240min
+Temperature Range | Select | ✓ | Low, High
 
 ### Pumps & Jets
 
@@ -79,9 +80,9 @@ Entity | Type | Tested | Programmed entity attributes
 ------ | ---- | ------ | ----------------------------
 Heating State | Sensor | ✓ | Off, Heating, Heat Waiting
 Heating | Binary sensor | ✓ | True (heating), False (idle/off)
-Heat Mode | Switch | ✓ | Ready, Rest, Ready in Rest
+Heat Mode | Switch (deprecated, disabled by default) | ✓ | Ready, Rest, Ready in Rest
 Standby Mode | Switch | ✓ | On (disabled), Off (enabled)
-Temperature Range | Switch | ✓ | Low, High
+Temperature Range | Switch (deprecated, disabled by default) | ✓ | Low, High
 
 ### Lights & Features
 

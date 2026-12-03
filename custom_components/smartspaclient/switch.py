@@ -284,6 +284,9 @@ class EnableFilterCycle2(SpaClientDevice, SwitchEntity):
 class HeatMode(SpaClientDevice, SwitchEntity):
     """Representation of a Heat Mode switch."""
 
+    # Deprecated: replaced by the climate preset / Temperature Range select.
+    _attr_entity_registry_enabled_default = False
+
     def __init__(self, spaclient, config_entry):
         """Initialise the switch."""
         super().__init__(spaclient, config_entry)
@@ -469,6 +472,9 @@ class StandbyMode(SpaClientDevice, SwitchEntity):
 
 class TempRange(SpaClientDevice, SwitchEntity):
     """Representation of a Temperature Range switch."""
+
+    # Deprecated: replaced by the climate preset / Temperature Range select.
+    _attr_entity_registry_enabled_default = False
 
     def __init__(self, spaclient, config_entry):
         """Initialise the switch."""

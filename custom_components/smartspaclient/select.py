@@ -29,6 +29,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
     entities.append(TemperatureScale(spaclient, config_entry))
     entities.append(ClockMode(spaclient, config_entry))
     entities.append(CleanupCycle(spaclient, config_entry))
+    entities.append(TemperatureRange(spaclient, config_entry))
 
     async_add_entities(entities, True)
 
@@ -149,6 +150,44 @@ class CleanupCycle(SpaClientDevice, SelectEntity):
             # Parse "30 min" -> 1, "60 min" -> 2, etc.
             minutes = int(option.replace(" min", ""))
             self._spaclient.set_cleanup_cycle(minutes // 30)
+
+    @property
+    def available(self) -> bool:
+        return self._spaclient.get_gateway_status()
+
+
+class TemperatureRange(SpaClientDevice, SelectEntity):
+    """Representation of the Temperature Range select (Low / High)."""
+
+    def __init__(self, spaclient, config_entry):
+        """Initialize the device."""
+        super().__init__(spaclient, config_entry)
+        self._spaclient = spaclient
+        self._icon = ICONS.get('Temperature Range')
+
+    @property
+    def unique_id(self) -> str:
+        return f"{self._spaclient.get_macaddr().replace(':', '')}#temperature_range_select"
+
+    @property
+    def name(self):
+        return 'Temperature Range'
+
+    @property
+    def icon(self):
+        return self._icon
+
+    @property
+    def options(self):
+        return ["Low", "High"]
+
+    @property
+    def current_option(self):
+        return self._spaclient.get_temp_range()
+
+    async def async_select_option(self, option: str) -> None:
+        """Change the selected option."""
+        self._spaclient.set_temp_range(option)
 
     @property
     def available(self) -> bool:
